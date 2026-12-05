@@ -3104,14 +3104,8 @@ const vm=c=>{if(SET.mute[c])return 0;const v=SET.vol[c]==null?1:SET.vol[c];if(c=
 // ---------- audio: lineas de cada personaje, piñas y reacciones (carpeta audios/) ----------
 const PS=.8,FH={AGUSTIN:215,DENIS:0,LEANDRO:125,RATON:42,SANDRA:292},charHue=e=>e.bot&&e.dup?(e.hi*137.508+20)%360:e.face&&FH[e.face]!==undefined?FH[e.face]:parseInt(e.code)%360,hairIdx=e=>{const i=FACES.indexOf(e.face);return(i>=0?i:parseInt(e.code))%5};
 const ZV_RATE=.75,vk=e=>e.zb?e.id:e.face,SND=Object.create(null),VT={},ALT={},NEAR=1.5,FAR=5.5,VRANGE=5.5,LINE_VOL=.3,HIT_VOL=.6;let AC=null,MASTER=null,voiceGap=0;
-// ---------- COMPRESOR MAESTRO: todo el audio pasa por aca (compresor fuerte + limitador anti-saturacion) ----------
-// thr: desde que nivel (dB) empieza a comprimir (mas bajo = mas compresion) · ratio: cuanto aprieta · att/rel: velocidad (s)
-// make: volumen final extra · limThr: techo (dB) que nunca se supera
-const COMP={thr:-32,knee:18,ratio:12,att:.004,rel:.22,make:1,limThr:-2};
-function buildMaster(a){try{const c=a.createDynamicsCompressor();c.threshold.value=COMP.thr;c.knee.value=COMP.knee;c.ratio.value=COMP.ratio;c.attack.value=COMP.att;c.release.value=COMP.rel;
- const mk=a.createGain();mk.gain.value=COMP.make;
- const l=a.createDynamicsCompressor();l.threshold.value=COMP.limThr;l.knee.value=0;l.ratio.value=20;l.attack.value=.001;l.release.value=.08;
- c.connect(mk);mk.connect(l);l.connect(a.destination);MASTER=c}catch{MASTER=null}}
+// ---------- SIN COMPRESOR: el audio va directo a los parlantes (compresor y limitador eliminados) ----------
+function buildMaster(a){MASTER=null}
 const OUT=a=>MASTER||a.destination;
 const getAC=()=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();buildMaster(AC)}catch{}}return AC};
 function ensureAudio(){const a=getAC();if(a&&a.state==='suspended')a.resume().catch(()=>{})}
