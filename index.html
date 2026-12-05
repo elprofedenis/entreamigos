@@ -104,6 +104,17 @@ body.tpv #cross{display:none!important}
 #mapMin span{display:block;position:relative;left:50%;transform:translateX(-50%);width:max-content;height:24px;white-space:nowrap;color:#fff;font:300 24px/24px HitmarkerCond,BebasKai,system-ui,sans-serif;text-shadow:0 1px 3px #000}
 #mapMin kbd{font:900 24px/24px HitmarkerCond,BebasKai,system-ui,sans-serif;color:#fff}
 body:not(.mob).mapmin #stats{bottom:125px}
+/* movil: controles tipo ventana (agrandar / cerrar) sobre el mapa + icono MAPA chico al minimizar */
+#mapCtl{display:none}
+body.mob #mapCtl{left:10px;top:15px;width:150px;height:95px;z-index:8;transition:width .18s,height .18s}
+body.mob #mapCtl.big{width:min(calc(100vw - 20px),calc((100vh - 30px)*1.5714));height:auto;aspect-ratio:440/280}
+#mapCtl button{position:absolute;top:4px;width:28px;height:22px;padding:0;border:1px solid #fff5;border-radius:5px;background:#000b;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;color:#fff;font:700 15px/1 system-ui,sans-serif}
+#mapCtl #mapX{right:4px}#mapCtl #mapMax{right:36px;color:transparent;font-size:0;overflow:hidden}
+#mapCtl #mapMax::before{content:'';position:absolute;inset:3px;background:url(fotos/00completa.png) center/contain no-repeat;filter:invert(1)}
+#mapCtl.big #mapMax::before{background-image:url(fotos/00minimizar.png)}
+body.mob #mapMin{left:10px;top:15px;bottom:auto;width:40px;pointer-events:auto;cursor:pointer;z-index:8;-webkit-tap-highlight-color:transparent}
+body.mob #mapMin img{width:40px;height:40px}body.mob #mapMin span{display:none}
+body.mob.mapmin #stats{top:62px}
 #mini{left:12px;right:auto;bottom:18px;width:360px;height:229px;border:2px solid var(--ac);border-radius:6px;background:#000c;display:none}
 #top div{background:#000a;border-radius:8px;padding:4px 10px;min-width:92px;border:1px solid #fff3}
 #top .me{border-color:var(--ac)}
@@ -471,7 +482,7 @@ body.mselon #lp,body.mselon #tc,body.mselon #fs,body.mselon #cfgb,body.mselon #e
   <div class="hud" id="input"><b></b><b></b><b></b><b></b></div><div class="hud" id="hp"><i></i><span></span></div><div id="spec"><div class="big"></div><div class="bar"><div class="lab" id="specwho"></div><div id="specf"></div></div></div>
   <div id="dead"><div><div id="dk"></div><div id="dn"></div></div></div>
   <div id="nstack"><div class="hud" id="invb"></div><div class="hud" id="bmsg"></div><div class="hud" id="sabm"></div></div><div class="hud" id="bhud"></div><div class="hud" id="ngh"></div>
-  <div class="hud" id="keys"></div><canvas class="hud" id="mini" width="440" height="280"></canvas><div class="hud" id="mapMin"><img alt="" src="fotos/MAPA.png"><span>MAPA <kbd>(M)</kbd></span></div><div class="hud" id="top"></div><div class="hud" id="score"></div><div class="hud" id="goal"></div><div class="hud" id="feed"></div><div class="hud" id="pcb"><div class="pbw" id="pbG"><span class="kl">F</span><button type="button" class="pb" title="Sacar foto (F)">📷</button></div><div class="pbw" id="pbV"><span class="kl">V</span><button type="button" class="pb" title="Ver foto (V)">🖼</button></div><div class="pbw" id="pbB"><span class="kl">B</span><button type="button" class="pb" title="Bomba (B)">💣</button></div></div><div class="hud" id="phint">Presioná "V" para salir</div><div class="hud" id="naipe"><span class="kl">C</span><svg viewBox="0 0 70 70"><circle class="nt" cx="35" cy="35" r="32"/><circle class="np" id="naipeP" cx="35" cy="35" r="32"/></svg><img id="naipeI" src="fotos/00NAIPE.png" alt="" draggable="false"></div>
+  <div class="hud" id="keys"></div><canvas class="hud" id="mini" width="440" height="280"></canvas><div class="hud" id="mapCtl"><button type="button" id="mapMax" title="Agrandar mapa">+</button><button type="button" id="mapX" title="Minimizar mapa">✕</button></div><div class="hud" id="mapMin"><img alt="" src="fotos/MAPA.png"><span>MAPA <kbd>(M)</kbd></span></div><div class="hud" id="top"></div><div class="hud" id="score"></div><div class="hud" id="goal"></div><div class="hud" id="feed"></div><div class="hud" id="pcb"><div class="pbw" id="pbG"><span class="kl">F</span><button type="button" class="pb" title="Sacar foto (F)">📷</button></div><div class="pbw" id="pbV"><span class="kl">V</span><button type="button" class="pb" title="Ver foto (V)">🖼</button></div><div class="pbw" id="pbB"><span class="kl">B</span><button type="button" class="pb" title="Bomba (B)">💣</button></div></div><div class="hud" id="phint">Presioná "V" para salir</div><div class="hud" id="naipe"><span class="kl">C</span><svg viewBox="0 0 70 70"><circle class="nt" cx="35" cy="35" r="32"/><circle class="np" id="naipeP" cx="35" cy="35" r="32"/></svg><img id="naipeI" src="fotos/00NAIPE.png" alt="" draggable="false"></div>
   <div id="cover"><div class="card" id="card" style="text-align:center"></div></div>
   <button id="fs" title="Pantalla completa" aria-label="Pantalla completa"></button><button id="cfgb" title="Configuración" aria-label="Configuración"></button><button id="ex" title="Salir de la partida (volver a la sala)" aria-label="Salir de la partida"></button>
   <div id="lp"></div><div id="msel"></div><div id="ctlm"></div><div id="cfg"></div>
@@ -3044,7 +3055,8 @@ function punchLand(){if(!P.alive||!inGame()||(GMODE==='escondidas'&&HS.role==='h
  if(!best){if(punchMirror())return;ensureAudio();playSnd('PINAMAL',0,0,1);P.ac=(P.ac|0)+1;return}
  ensureAudio();playSnd('PINA',0,0,1);if(best.face){hitVoice(best);VT[best.face]=Math.max(VT[best.face]||0,n+1500)}best.myHit=n;
  best.hit=n;best.hd=Math.random()<.5?-1:1;let zk=null;if(best.bot){if(best.zb)zk=zHit(best);else{best.blur=n+5000;best.a=Math.atan2(P.y-best.ry,P.x-best.rx)}}else{room?.emit('punch',{target:best.id}).catch(()=>{});markRob(best)}
- if(best.zb)toast(zk==='fall'?'👊 ¡Piña! El zombie cayó al piso: podés pasar por encima':zk==='back'?'👊 ¡Piña! El zombie retrocede: ¡aprovechá para salir!':'👊 ¡Piña al zombie!','#a8ff3e');else toast('👊 ¡Piña! Lo dejaste ciego 5 s'+lootTip(best),'#a8ff3e')}
+ if(zk==='dead'){P.kills++;ensureAudio();playSnd('SUMAUNO',0,0,1)}
+ if(best.zb)toast(zk==='dead'?'👊 ¡Zombie eliminado a piñas!':zk==='fall'?'👊 ¡Piña! El zombie cayó al piso: podés pasar por encima':zk==='back'?'👊 ¡Piña! El zombie retrocede: ¡aprovechá para salir!':'👊 ¡Piña al zombie!','#a8ff3e');else toast('👊 ¡Piña! Lo dejaste ciego 5 s'+lootTip(best),'#a8ff3e')}
 // ---------- HERIR A OTROS (opcion del menu): salud compartida con zombies y murcielagos (P.hp, barra SALUD) ----------
 // piña o patada = 5% · ladrillo = 50% · bate de Negan = 50% (dos batazos matan) · bomba = 100%. Con la opcion en "No" nadie puede lastimar a otro jugador.
 const HURT_PUNCH=5,HURT_BAT=50,HURT_BRICK=50;
@@ -3065,10 +3077,10 @@ function drawBlur(){const n=performance.now();if(n>=P.blur)return;const k=Math.m
  bx.drawImage(cv,0,0,100,56);ctx.save();ctx.imageSmoothingEnabled=true;ctx.globalAlpha=k;ctx.drawImage(bc,0,0,W,H);
  ctx.globalAlpha=.25*k;ctx.drawImage(bc,Math.sin(n/180)*12,Math.cos(n/230)*7,W,H);
  ctx.globalAlpha=.3*k;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.restore()}
-let MAPSHOW=true;const mc=$('mini'),mx=mc.getContext('2d'),_mcTap=mc.addEventListener('click',()=>{if(MOB)mc.classList.toggle('big')}),MC={0:'#1b2728',9:'#2f5a2a',12:'#3d4a4b',13:'#71858a'};
+let MAPSHOW=true;const mc=$('mini'),mx=mc.getContext('2d'),_mcTap=mc.addEventListener('click',()=>{if(MOB)mc.classList.toggle('big')}),mctl=$('mapCtl'),_mcB=($('mapMax').onclick=e=>{e.stopPropagation();mc.classList.toggle('big')},$('mapX').onclick=e=>{e.stopPropagation();MAPSHOW=false},$('mapMin').onclick=()=>{if(MOB)MAPSHOW=true}),MC={0:'#1b2728',9:'#2f5a2a',12:'#3d4a4b',13:'#71858a'};
 const MNAMES={despensa:'DESPENSA',cocina:'COCINA',comedor:'COMEDOR',sala:'SALA',hall:'HALL',suite:'SUITE',bsuite:'BAÑO',huesp:'HUÉSPEDES',lavadero:'LAVADERO',bgeneral:'BAÑO',hab1:'HAB. 1',hab2:'HAB. 2',hab3:'HAB. 3',hab4:'HAB. 4',estudio:'ESTUDIO',aula1:'AULA 1',aula2:'AULA 2',aula3:'AULA 3',aula4:'AULA 4',aula5:'AULA 5',aula6:'AULA 6',aula7:'AULA 7',bnina:'BAÑO NIÑAS',bnino:'BAÑO NIÑOS',prof:'PROFESORES',limpieza:'LIMPIEZA',comun:'SALA COMÚN',dir:'DIRECCIÓN',secre:'SECRETARÍA',comp:'COMPUTACIÓN',reun:'REUNIONES'};
 function drawMini(){const on=phase==='play'&&MAPSHOW,hm=performance.now()<P.map; // el mapa esta siempre activo; con el mapita agarrado tambien se ven los zombies
- if(mc.style.display!==(on?'block':'none'))mc.style.display=on?'block':'none';document.body.classList.toggle('hasmap',on);{const mm=phase==='play'&&!MOB&&!MAPSHOW;$('mapMin').style.display=mm?'block':'none';document.body.classList.toggle('mapmin',mm)}if(!on){mc.classList.remove('big');return}
+ if(mc.style.display!==(on?'block':'none'))mc.style.display=on?'block':'none';document.body.classList.toggle('hasmap',on);{const mm=phase==='play'&&!MAPSHOW;{const c=on&&MOB?'block':'none';if(mctl.style.display!==c)mctl.style.display=c;const b=mc.classList.contains('big');if(mctl.classList.contains('big')!==b)mctl.classList.toggle('big',b)}$('mapMin').style.display=mm?'block':'none';document.body.classList.toggle('mapmin',mm)}if(!on){mc.classList.remove('big');return}
  const s=6.4,f=0,kk=mc.classList.contains('big')?3:1;if(mc.width!==440*kk){mc.width=440*kk;mc.height=280*kk}mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,mc.width,mc.height);mx.setTransform(2*kk,0,0,2*kk,0,0);
  {const oy=0;mx.fillStyle='#fff';mx.textBaseline='top';if(MOB){mx.font='bold 9px HitmarkerCond,system-ui';mx.fillText('MAPA',3,oy+1)}else{const F='px HitmarkerCond,BebasKai,system-ui,sans-serif',a='MAPA ';mx.textAlign='left';mx.font='300 7.3'+F;const w1=mx.measureText(a).width;mx.font='900 7.3'+F;const w2=mx.measureText('(M)').width,x0=(mc.width/(2*kk)-w1-w2)/2;mx.fillText('(M)',x0+w1,oy+2);mx.font='300 7.3'+F;mx.fillText(a,x0,oy+2)}
   {const MP=WLD.mp,Y=11;mx.fillStyle='#1b2728';for(const[a,b,c,d]of MP.f)mx.fillRect(a*s,Y+b*s,(c-a)*s,(d-b)*s);
@@ -4871,7 +4883,8 @@ function bindRoom(r){room=r;const sendPresence=r.presence.bind(r);r.presence=p=>
   if(Array.isArray(d.b)){const had=BATS.length,kb=[];for(const q of d.b){if(!Array.isArray(q))continue;const id=String(q[0]);if((BKILL.get(id)||0)>n)continue;let b=BATS.find(o=>o.id===id);if(!b)b=newBat(id,+q[1],+q[2]);b.x=+q[1];b.y=+q[2];b.bz=+q[3]||.6;b.a=+q[4]||0;kb.push(b)}BATS.length=0;BATS.push(...kb);if(!had&&kb.length)toast('🦇 ¡Llegaron los murciélagos! Agachate para esquivarlos o pegales','#c79bff',3200)}});
  r.on('btk',m=>{if(m.isMe||!isZHost())return;const i=BATS.findIndex(o=>o.id===(m.data||{}).id);if(i>=0)BATS.splice(i,1)});
  r.on('zk',m=>{if(m.isMe||phase!=='play')return;const b=bots.find(o=>o.id===(m.data||{}).id);if(!b||!b.alive)return;b.alive=false;b.kd=performance.now()+1200;addBeam(b.rx,b.ry,b.f);actSound(b,'SUMAUNO');if(isZHost())zDead(b)});
- r.on('zst',m=>{if(m.isMe||!isZHost())return;const b=bots.find(o=>o.id===(m.data||{}).id),k=others.get(m.peer);if(b&&b.alive)zKnock(b,k?k.x:b.x-1,k?k.y:b.y)});
+ r.on('zst',m=>{if(m.isMe||!isZHost())return;const b=bots.find(o=>o.id===(m.data||{}).id),k=others.get(m.peer);if(b&&b.alive&&zKnock(b,k?k.x:b.x-1,k?k.y:b.y)==='dead')room?.emit('zkc',{to:m.peer}).catch(()=>{})});
+ r.on('zkc',m=>{const d=m.data;if(m.isMe||phase!=='play'||!d||d.to!==myId)return;P.kills++;toast('👊 ¡Zombie eliminado a piñas!','#a8ff3e');ensureAudio();playSnd('SUMAUNO',0,0,1)});
  r.on('zbt',m=>{if(m.isMe||!isZHost()||phase!=='play')return;const d=m.data||{},b=bots.find(o=>o.id===d.id),k=others.get(m.peer);if(!b||!b.alive||!k||NG.holder!==m.peer||Math.hypot(k.x-b.x,k.y-b.y)>3)return;zBat(b,k.x,k.y,m.peer)});
  r.on('zbh',m=>{if(m.isMe||phase!=='play')return;const d=m.data||{},b=bots.find(o=>o.id===d.id);if(b)zBatFx(b,d.k|0,String(d.by||''))});
  r.on('ngs',m=>{if(m.isMe||phase!=='play'||isZHost())return;const d=m.data||{};if(!isFinite(+d.x)||!isFinite(+d.y))return;ngAppear(+d.x,+d.y,d.f|0,+d.ms||NG_GROUND,+d.nx||NG_EVERY)});
@@ -5042,11 +5055,12 @@ function zSnap(){if(!room)return;const n=performance.now();
  room.emit('zs',{t:Z.endAt===Infinity?-1:Math.max(0,Z.endAt-Date.now()),k:Z.total,g:Z.goal|0,b:BATS.map(b=>[b.id,+b.x.toFixed(2),+b.y.toFixed(2),+b.bz.toFixed(2),+b.a.toFixed(2)]),z:bots.map(b=>[b.id,+b.x.toFixed(2),+b.y.toFixed(2),b.f,+(b.a||0).toFixed(2),b.code,b.alive?1:0,FACES.indexOf(b.face),b.zi|0,b.blur>n?Math.round(b.blur-n):0,b.dnu>n?Math.round(b.dnu-n):0])}).catch(()=>{})}
 // un zombie destruido (por numero, bomba o lo que sea): se ve al instante y el anfitrion suma al equipo
 function zKill(o){if(!o||!o.alive)return;o.alive=false;o.kd=performance.now()+1200;addBeam(o.rx,o.ry,o.f);room?.emit('zk',{id:o.id}).catch(()=>{});if(isZHost())zDead(o)}
-function zDead(b){Z.total++;if(ELIMON)return;setTimeout(()=>{if(Z.over||phase!=='play'||b.alive||!bots.includes(b))return;const s=spawnFar(b.x,b.y,b.f);b.x=s[0];b.y=s[1];b.f=s[2];b.rx=b.x;b.ry=b.y;b.code=newCode();b.blur=0;b.dnu=0;b.pz=0;b.kx=b.ky=0;b.t=0;b.nh=0;b.bt=0;b.face=FACES[Math.random()*FACES.length|0];b.zi=Math.random()*99|0;b.alive=true},3000)}
+function zDead(b){Z.total++;if(ELIMON)return;setTimeout(()=>{if(Z.over||phase!=='play'||b.alive||!bots.includes(b))return;const s=spawnFar(b.x,b.y,b.f);b.x=s[0];b.y=s[1];b.f=s[2];b.rx=b.x;b.ry=b.y;b.code=newCode();b.blur=0;b.dnu=0;b.pz=0;b.kx=b.ky=0;b.t=0;b.nh=0;b.ph=0;b.pcnt=0;b.bt=0;b.face=FACES[Math.random()*FACES.length|0];b.zi=Math.random()*99|0;b.alive=true},3000)}
 // ---- golpe a un zombie: al azar CAE al piso (se puede pisar sin perder vida y despues se levanta) o RETROCEDE unos pasos ----
 // ZFALL_MS: ms que queda en el piso (incluye el levantarse) · ZRET_V: fuerza del empujon hacia atras (distancia ~ ZRET_V/6 casilleros) · ZRET_PAUSE: ms que se queda quieto despues de retroceder
 const ZFALL_MS=4500,ZRET_V=13,ZRET_PAUSE=1400;
-function zKnock(b,ax,ay){if(!b||!b.alive)return null;const n=performance.now();b.zat=0;if(b.dnu>n)return'fall';
+const ZPUNCH_KILLS=4; // cada zombie muere a los 4 golpes de piña/patada (cuenta cada golpe, aunque este en el piso)
+function zKnock(b,ax,ay){if(!b||!b.alive)return null;const n=performance.now();b.zat=0;b.pcnt=(b.pcnt|0)+1;if(b.pcnt>=ZPUNCH_KILLS){b.pcnt=0;zKill(b);return'dead'}if(b.dnu>n)return'fall';
  if(Math.random()<.5){b.dnf=n;b.dnu=n+ZFALL_MS;b.kx=b.ky=0;return'fall'}
  const dx=b.x-ax,dy=b.y-ay,d=Math.hypot(dx,dy)||1;b.kx=dx/d*ZRET_V;b.ky=dy/d*ZRET_V;b.pz=n+ZRET_PAUSE;b.hcd=n+ZRET_PAUSE;return'back'}
 function zHit(e){if(isZHost())return zKnock(e,P.x,P.y);room?.emit('zst',{id:e.id}).catch(()=>{});return null}
