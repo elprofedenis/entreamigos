@@ -252,9 +252,9 @@ body.mob #lp #plist{max-height:none}
 body.mob #lp li{font:300 15px/1.25 HitmarkerCond,BebasKai,system-ui,sans-serif;letter-spacing:.04em;padding:3px 4px;text-transform:uppercase}
 #lp li.me{color:var(--ac)}
 #lobHdr,#lobBtns{display:none}
-body.mob #lobHdr.on{display:flex;gap:18px;align-items:center;white-space:nowrap;top:15px;left:calc((100% - 150px)/2);transform:translateX(-50%);z-index:3;font:900 min(48px,calc(min(var(--vw,100vw),var(--vh,100vh)*2.4)*.056))/1 HitmarkerCond,BebasKai,system-ui,sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 1px 4px #000,0 0 10px #000}
+body.mob #lobHdr.on{display:flex;gap:18px;align-items:center;white-space:nowrap;top:15px;left:calc((100% - 150px)/2);transform:translateX(-50%);z-index:3;--hs:min(32px,calc(min(var(--vw,100vw),var(--vh,100vh)*2.4)*.0375));font:900 var(--hs)/1 HitmarkerCond,BebasKai,system-ui,sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 1px 4px #000,0 0 10px #000}
 body.mob #lobHdr .cd{display:flex;align-items:center;gap:10px;font:300 16px/1 HitmarkerCond,BebasKai,system-ui,sans-serif;letter-spacing:.1em}
-body.mob #lobHdr .cd b{color:var(--ac);font-weight:900;font-size:32px;letter-spacing:.08em}
+body.mob #lobHdr .cd b{color:var(--ac);font-weight:900;font-size:var(--hs);letter-spacing:.06em}
 body.mob #lobBtns.on{display:flex;flex-direction:column;gap:7px;right:10px;top:62px;width:150px;z-index:3}
 body.mob #lobBtns button{pointer-events:auto;margin:0;padding:9px 6px;font:700 15px/1 HitmarkerCond,BebasKai,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;border:1px solid #fff3;border-radius:8px;background:var(--ac);color:#0a1700;cursor:pointer;-webkit-tap-highlight-color:transparent}
 body.mob #lobBtns button.sec{background:#26361fee;color:#f2ece4}
@@ -469,34 +469,39 @@ body.mob #hsControls kbd.on{background:#4c7a2a;border-color:var(--ac);box-shadow
 body.mob #hsControls small{font-size:9px}
 #keys:empty{display:none} /* sin texto (sala de espera) no se dibuja el recuadro vacio */
 /* ---- MODO DE JUEGO: ventana grande sobre la sala (0.5cqw = 1% del ancho del juego) ---- */
-#msel{container-type:size;display:none;padding:0;overflow:hidden;place-items:stretch;text-align:center;background:radial-gradient(ellipse at 50% 45%,#0000 38%,#0000005e 100%);-webkit-user-select:none;user-select:none}
+#msel{--u:1cqw;container-type:size;display:none;padding:0;overflow:hidden;place-items:stretch;text-align:center;background:radial-gradient(ellipse at 50% 45%,#0000 38%,#0000005e 100%);-webkit-user-select:none;user-select:none}
 #msel.on{display:block}
 body.mselon #lp,body.mselon #tc,body.mselon #fs,body.mselon #cfgb,body.mselon #ex,body.mselon #stats,body.mselon #keys,body.mselon #mapMin,body.mselon #naipe,body.mselon #pcb,body.mselon #mini,body.mselon #bhud,body.mselon #top,body.mselon #score,body.mselon #goal,body.mselon #input,body.mselon #feed,body.mselon #hp{display:none!important}
-#msel .mswin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36cqw;height:26cqw;box-sizing:border-box;display:flex;flex-direction:column;padding:0.5cqw 1.3cqw 0.7cqw;background:#101a10b3;border:1px solid #fff3;border-radius:0.8cqw;box-shadow:0 0.6cqw 2.5cqw #000a;color:var(--fg);text-align:center}
-#msel .mst{flex:none;height:4.3cqw;display:flex;align-items:center;justify-content:space-between;gap:0.5cqw}
-#msel .msn{flex:1;min-width:0;font-family:'Hitmarker',system-ui,sans-serif;font-weight:700;font-size:2.4cqw;line-height:1;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;color:var(--ac);text-shadow:0 0 0.6cqw #8dff2a66,0 0.1cqw 0.2cqw #000}
+#msel .mswin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(36*var(--u));height:calc(26*var(--u));box-sizing:border-box;display:flex;flex-direction:column;padding:calc(0.5*var(--u)) calc(1.3*var(--u)) calc(0.7*var(--u));background:#101a10b3;border:1px solid #fff3;border-radius:calc(0.8*var(--u));box-shadow:0 calc(0.6*var(--u)) calc(2.5*var(--u)) #000a;color:var(--fg);text-align:center}
+#msel .mst{flex:none;height:calc(4.3*var(--u));display:flex;align-items:center;justify-content:space-between;gap:calc(0.5*var(--u))}
+#msel .msn{flex:1;min-width:0;font-family:'Hitmarker',system-ui,sans-serif;font-weight:700;font-size:calc(2.4*var(--u));line-height:1;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;color:var(--ac);text-shadow:0 0 calc(0.6*var(--u)) #8dff2a66,0 calc(0.1*var(--u)) calc(0.2*var(--u)) #000}
 #msel .msrs{flex:1;min-height:0;display:flex;flex-direction:column}
-#msel .msr{flex:1 1 0;max-height:4.5cqw;min-height:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;border-top:1px solid #fff4}
+#msel .msr{flex:1 1 0;max-height:calc(4.5*var(--u));min-height:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;border-top:1px solid #fff4}
 #msel .msrs .msr:last-child{border-bottom:1px solid #fff4}
-#msel .msl{font-family:'HitmarkerCond',BebasKai,system-ui,sans-serif;font-weight:700;font-size:1.3cqw;line-height:1.05;letter-spacing:.05em;text-transform:uppercase;color:#f2ece4;text-shadow:0 0.075cqw 0.15cqw #000}
-#msel .msc{display:flex;align-items:center;justify-content:space-between;gap:0.5cqw;padding:0 0.3cqw;min-width:0}
-#msel .msc b,#msel .msi{font-family:'HitmarkerCond',BebasKai,system-ui,sans-serif;font-weight:700;font-size:1.5cqw;letter-spacing:.05em;text-transform:uppercase;color:#fff;text-shadow:0 0.075cqw 0.15cqw #000}
+#msel .msl{font-family:'HitmarkerCond',BebasKai,system-ui,sans-serif;font-weight:700;font-size:calc(1.3*var(--u));line-height:1.05;letter-spacing:.05em;text-transform:uppercase;color:#f2ece4;text-shadow:0 calc(0.075*var(--u)) calc(0.15*var(--u)) #000}
+#msel .msc{display:flex;align-items:center;justify-content:space-between;gap:calc(0.5*var(--u));padding:0 calc(0.3*var(--u));min-width:0}
+#msel .msc b,#msel .msi{font-family:'HitmarkerCond',BebasKai,system-ui,sans-serif;font-weight:700;font-size:calc(1.5*var(--u));letter-spacing:.05em;text-transform:uppercase;color:#fff;text-shadow:0 calc(0.075*var(--u)) calc(0.15*var(--u)) #000}
 #msel .msc b{flex:1;min-width:0;text-align:center;white-space:nowrap}
-#msel .msi{flex:0 1 6.5cqw;width:6.5cqw;min-width:0;box-sizing:border-box;margin:0;padding:0;text-align:center;border:0;border-bottom:0.1cqw solid #fff6;border-radius:0;background:transparent;outline:none;font-size:max(16px,1.5cqw)!important;-webkit-user-select:text;user-select:text}
+#msel .msi{flex:0 1 calc(6.5*var(--u));width:calc(6.5*var(--u));min-width:0;box-sizing:border-box;margin:0;padding:0;text-align:center;border:0;border-bottom:calc(0.1*var(--u)) solid #fff6;border-radius:0;background:transparent;outline:none;font-size:max(16px,calc(1.5*var(--u)))!important;-webkit-user-select:text;user-select:text}
 #msel .msi:focus{border-bottom-color:var(--ac)}
-#msel .ar{flex:none;width:2.7cqw;height:2.7cqw;margin:0;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#msel .ar i{display:block;width:2.1cqw;height:2.1cqw;background:url(fotos/celuarriba.png) center/contain no-repeat;filter:url(#msW);pointer-events:none}
+#msel .ar{flex:none;width:calc(2.7*var(--u));height:calc(2.7*var(--u));margin:0;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#msel .ar i{display:block;width:calc(2.1*var(--u));height:calc(2.1*var(--u));background:url(fotos/celuarriba.png) center/contain no-repeat;filter:url(#msW);pointer-events:none}
 #msel .ar.r i{transform:rotate(90deg)}#msel .ar.l i{transform:rotate(-90deg)}
 #msel .ar.dn i,#msel .ar:active i{filter:url(#msG)}
-#msel .mst .ar{width:3.3cqw;height:3.3cqw}#msel .mst .ar i{width:2.7cqw;height:2.7cqw}
+#msel .mst .ar{width:calc(3.3*var(--u));height:calc(3.3*var(--u))}#msel .mst .ar i{width:calc(2.7*var(--u));height:calc(2.7*var(--u))}
 #msel .ro .ar{opacity:.3;pointer-events:none}
-#msel .msh{flex:none;margin:0.55cqw 0 0;font-family:'HitmarkerCond',BebasKai,system-ui,sans-serif;font-weight:400;font-size:0.95cqw;line-height:1.25;letter-spacing:.03em;color:#d8d2c8;text-transform:none}
-#msel .msb{position:absolute;bottom:0.8cqw;min-width:7.5cqw;height:2.8cqw;box-sizing:border-box;margin:0;padding:0 1.2cqw;display:flex;align-items:center;justify-content:center;gap:0.55cqw;font-family:'HitmarkerCond',BebasKai,system-ui,sans-serif;font-weight:700;font-size:1.4cqw;letter-spacing:.08em;text-transform:uppercase;border-radius:0.6cqw;cursor:pointer;transition:box-shadow .15s}
-#msel .msb.bk{left:0.8cqw;color:#f2ece4;background:#101a10e6;border:1px solid #fff4}
-#msel .msb.ok{right:0.8cqw;color:#0a1700;background:var(--ac);border:1px solid var(--ac)}
+#msel .msh{flex:none;margin:calc(0.55*var(--u)) 0 0;font-family:'HitmarkerCond',BebasKai,system-ui,sans-serif;font-weight:400;font-size:calc(0.95*var(--u));line-height:1.25;letter-spacing:.03em;color:#d8d2c8;text-transform:none}
+#msel .msb{position:absolute;bottom:calc(0.8*var(--u));min-width:calc(7.5*var(--u));height:calc(2.8*var(--u));box-sizing:border-box;margin:0;padding:0 calc(1.2*var(--u));display:flex;align-items:center;justify-content:center;gap:calc(0.55*var(--u));font-family:'HitmarkerCond',BebasKai,system-ui,sans-serif;font-weight:700;font-size:calc(1.4*var(--u));letter-spacing:.08em;text-transform:uppercase;border-radius:calc(0.6*var(--u));cursor:pointer;transition:box-shadow .15s}
+#msel .msb.bk{left:calc(0.8*var(--u));color:#f2ece4;background:#101a10e6;border:1px solid #fff4}
+#msel .msb.ok{right:calc(0.8*var(--u));color:#0a1700;background:var(--ac);border:1px solid var(--ac)}
 #msel .msb:hover,#msel .msb:focus-visible{box-shadow:0 0 12px 1px #a8ff3e99;outline:none}
-#msel .msa{width:1.6cqw;height:1.6cqw;background:url(fotos/celuarriba.png) center/contain no-repeat;filter:url(#msW);transform:rotate(-90deg)}
-#msel .mswait{position:absolute;left:50%;bottom:1.2cqw;transform:translateX(-50%);margin:0;padding:0.4cqw 1.2cqw;border-radius:0.6cqw;background:#101a10b3;border:1px solid #fff3;font-family:'HitmarkerCond',BebasKai,system-ui,sans-serif;font-weight:500;font-size:1.15cqw;letter-spacing:.05em;color:#e6dfd6;white-space:nowrap}
+#msel .msa{width:calc(1.6*var(--u));height:calc(1.6*var(--u));background:url(fotos/celuarriba.png) center/contain no-repeat;filter:url(#msW);transform:rotate(-90deg)}
+#msel .mswait{position:absolute;left:50%;bottom:calc(1.2*var(--u));transform:translateX(-50%);margin:0;padding:calc(0.4*var(--u)) calc(1.2*var(--u));border-radius:calc(0.6*var(--u));background:#101a10b3;border:1px solid #fff3;font-family:'HitmarkerCond',BebasKai,system-ui,sans-serif;font-weight:500;font-size:calc(1.15*var(--u));letter-spacing:.05em;color:#e6dfd6;white-space:nowrap}
+/* movil: ventana de tipo de partida mas grande y botones VOLVER / LISTO al doble, con mas margen al borde */
+body.mob #msel{--u:min(1.4cqw,3cqh)}
+body.mob #msel .msb{min-width:15cqw;height:5.6cqw;max-height:56px;padding:0 1.8cqw;font-size:2.8cqw;border-radius:1.2cqw;bottom:3.4cqw;gap:1.1cqw}
+body.mob #msel .msb.bk{left:3.4cqw}body.mob #msel .msb.ok{right:3.4cqw}
+body.mob #msel .msa{width:3.2cqw;height:3.2cqw}
 </style></head><body>
 <div id="wrap">
   <canvas id="c"></canvas>
