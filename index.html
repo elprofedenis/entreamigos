@@ -22,7 +22,7 @@
 @font-face{font-family:'HitmarkerVF';src:url('fuentes/Hitmarker-VF.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:swap}
 @font-face{font-family:'BebasKai';src:url('BebasKai-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
 :root{color-scheme:dark;--bg:#070d08;--fg:#f2ece4;--ac:#a8ff3e;--bad:#ff5a5a;box-sizing:border-box}
-html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif}
+html,body{margin:0;position:fixed;left:0;top:0;width:100%;width:var(--vw,100%);height:100%;height:var(--vh,100%);overflow:hidden;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif}
 body{display:flex;align-items:center;justify-content:center}
 #ex{position:absolute;top:8px;right:10px;z-index:5;width:44px;height:36px;border-radius:10px;border:1px solid #fff4;background:#000a;padding:0;cursor:pointer;display:none}
 #feed{top:156px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;z-index:6}
@@ -58,7 +58,7 @@ body.mob #cfg .cp{padding:8px 12px;font-size:12px}body.mob #cfg .r{margin:2px 0}
 #fs::before{background-image:url(fotos/00completa.png)}#fs.min::before{background-image:url(fotos/00minimizar.png)}#cfgb::before{background-image:url(fotos/00configuracion.png)}#ex::before{background-image:url(fotos/00salir.png)}
 body:not(.mob).noex #fs{right:10px}body:not(.mob).noex #cfgb{right:62px} /* sin boton SALIR (sala): los otros dos se corren a la derecha */
 #fs:hover,#cfgb:hover,#ex:hover{border-color:#fff9;background:#000d}
-#wrap{position:relative;flex:none;width:min(100vw,177.78vh);width:min(100vw,177.78dvh);aspect-ratio:16/9;overflow:hidden;user-select:none}
+#wrap{position:relative;flex:none;width:min(100vw,177.78vh);width:min(100vw,177.78dvh);width:min(var(--vw,100vw),calc(var(--vh,100dvh)*var(--asp,1.7778)));aspect-ratio:var(--asp,1.7778);overflow:hidden;user-select:none}
 canvas{width:100%;height:100%;display:block;cursor:crosshair}
 .hud{position:absolute;pointer-events:none}
 #stats{bottom:20px;left:12px;font-size:14px;line-height:1.5;text-shadow:0 1px 3px #000}
@@ -107,7 +107,7 @@ body:not(.mob).mapmin #stats{bottom:125px}
 /* movil: controles tipo ventana (agrandar / cerrar) sobre el mapa + icono MAPA chico al minimizar */
 #mapCtl{display:none}
 body.mob #mapCtl{left:10px;top:15px;width:150px;height:95px;z-index:8;transition:width .18s,height .18s}
-body.mob #mapCtl.big{width:min(calc(100vw - 20px),calc((100vh - 30px)*1.5714));height:auto;aspect-ratio:440/280}
+body.mob #mapCtl.big{width:min(calc(100vw - 20px),calc((var(--vh,100vh) - 30px)*1.5714));height:auto;aspect-ratio:440/280}
 #mapCtl button{position:absolute;top:4px;width:28px;height:22px;padding:0;border:1px solid #fff5;border-radius:5px;background:#000b;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;color:#fff;font:700 15px/1 system-ui,sans-serif}
 #mapCtl #mapX{right:4px}#mapCtl #mapMax{right:36px;color:transparent;font-size:0;overflow:hidden}
 #mapCtl #mapMax::before{content:'';position:absolute;inset:3px;background:url(fotos/00completa.png) center/contain no-repeat;filter:invert(1)}
@@ -192,7 +192,7 @@ body.mob.kb #input{bottom:auto;top:70px}
 @media (orientation:portrait){body.mob #rot{display:grid}}
 body.mob #stats{bottom:auto;top:118px;left:12px;font-size:12px}
 body.mob #mini{left:10px;right:auto;top:15px;bottom:auto;width:150px;height:95px;pointer-events:auto;cursor:pointer;z-index:7;-webkit-tap-highlight-color:transparent;transition:width .18s,height .18s}
-body.mob #mini.big{width:min(calc(100vw - 20px),calc((100vh - 30px)*1.5714));height:auto;aspect-ratio:440/280}
+body.mob #mini.big{width:min(calc(100vw - 20px),calc((var(--vh,100vh) - 30px)*1.5714));height:auto;aspect-ratio:440/280}
 body.mob #score .st{font-size:14px;margin-bottom:2px}
 body.mob #score .sb b{font-size:25px;line-height:34px;height:34px}
 body.mob #input{pointer-events:auto;bottom:10px;gap:3px}
@@ -499,6 +499,8 @@ body.mselon #lp,body.mselon #tc,body.mselon #fs,body.mselon #cfgb,body.mselon #e
 </div>
 <div id="rot">📱<br>Girá el celular en horizontal<br>para jugar</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="msW" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter><filter id="msG" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.659  0 0 0 0 1  0 0 0 0 0.243  0 0 0 1 0"/></filter></defs></svg>
+<script>/* mide el area realmente visible (iPhone: barras de Safari / barra inferior) y la usa como tamano de pagina */
+(function(){var r=document.documentElement;function f(){var w=Math.round(innerWidth),h=Math.round(innerHeight);window.ASP=Math.min(2.4,Math.max(16/9,w/h));r.style.setProperty('--vw',w+'px');r.style.setProperty('--vh',h+'px');r.style.setProperty('--asp',window.ASP.toFixed(4))}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,150);setTimeout(f,600)});if(window.visualViewport)visualViewport.addEventListener('resize',f)})();</script>
 <script type="text/plain" id="lib-three" data-src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script type="text/plain" id="lib-gltf" data-src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script type="text/plain" id="lib-skeleton" data-src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
@@ -561,7 +563,8 @@ let resLv=-1,resT=0,resMin=0,resSlow=0,resFast=0,RT=8;
 // Si la compu va justa baja la resolucion (se ve mas pixelado) y si sobra potencia la sube (se ve mas definido).
 function resPix(){return($('wrap').clientWidth||800)*(window.devicePixelRatio||1)}
 function resShow(){cv.style.imageRendering='auto'}
-function setRes(w,h){if(w!==W||h!==H){W=w;H=h;cv.width=W;cv.height=H;zb=new Float32Array(W);mf=new Int8Array(W);zb2=new Float32Array(W);mgl=new Float32Array(W);mgb=new Float32Array(W);HZ=H/2+PIT;try{ctx.imageSmoothingEnabled=true}catch{}}resShow()}
+const ASPK=()=>(window.ASP||16/9)/(16/9); // la pantalla es mas ancha que 16:9: se agrega vista a los costados (misma vista vertical)
+function setRes(w,h){w=Math.round(h*(window.ASP||16/9)/2)*2;if(w!==W||h!==H){W=w;H=h;cv.width=W;cv.height=H;zb=new Float32Array(W);mf=new Int8Array(W);zb2=new Float32Array(W);mgl=new Float32Array(W);mgb=new Float32Array(W);HZ=H/2+PIT;try{ctx.imageSmoothingEnabled=true}catch{}}resShow()}
 const QRES_PC=[[400,225],[640,360],[960,540],[1280,720],[1600,900]],QRES_MOB=[[320,180],[384,216],[480,270],[576,324],[720,405]];
 function resAdapt(n){if(document.hidden)return;if(SET.q!=null){const r=(MOB?QRES_MOB:QRES_PC)[SET.q];if(r[0]!==W||r[1]!==H)setRes(r[0],r[1]);return}const A=MOB?RES_MOB:RES_PC;
  if(resLv<0){let i=0,d=0;if(!MOB){const wp=resPix();d=A.findIndex(r=>r[0]<=wp*1.05);if(d<0)d=A.length-1;const cores=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||4;i=Math.max(d,(cores<=2||mem<=2)?3:(cores<=4||mem<=4)?2:1)}
@@ -570,7 +573,7 @@ function resAdapt(n){if(document.hidden)return;if(SET.q!=null){const r=(MOB?QRES
  const slow=LP_FT>24||RT>13,fast=RT<5&&LP_FT<19;resSlow=slow?resSlow+1:0;resFast=fast?resFast+1:0;
  if(resSlow>=2&&resLv<A.length-1){resLv++;resMin=Math.max(resMin,resLv);resSlow=0;setRes(...A[resLv])}
  else if(resFast>=3&&resLv>resMin){resLv--;resFast=0;setRes(...A[resLv])}}
-{let rt=0;addEventListener('resize',()=>{if(MOB){resShow();return}clearTimeout(rt);rt=setTimeout(()=>{resLv=-1},300)})}
+{let rt=0;addEventListener('resize',()=>{if(H&&Math.round(H*(window.ASP||16/9)/2)*2!==W)setRes(W,H);if(MOB){resShow();return}clearTimeout(rt);rt=setTimeout(()=>{resLv=-1},300)})}
 let CSD=0;{const P2=CanvasRenderingContext2D.prototype,s0=P2.save,r0=P2.restore;P2.save=function(){CSD++;return s0.call(this)};P2.restore=function(){if(CSD>0)CSD--;return r0.call(this)}}
 const $=id=>document.getElementById(id);const NI=$('numin');
 // ---------- mapa: casa grande ----------
@@ -2918,7 +2921,7 @@ function togglePhoto(){if(GMODE==='escondidas'||!hasPhoto)return;photoBig=!photo
 function clearPhoto(){hasPhoto=false;photoBig=false;pc.style.display='none';pc.className=''}
 function flash(){const f=$('flash');f.style.transition='none';f.style.opacity=1;requestAnimationFrame(()=>{f.style.transition='opacity .6s';f.style.opacity=0})}
 function shoot(){const n=performance.now();if(GMODE==='escondidas'||!P.cam||!P.alive||phase!=='play'||P.bd||NGH||n<photoCd)return;photoCd=n+2000;P.sc=(P.sc|0)+1;P.sa=n;ensureAudio();playSnd('CAMARA',0,0,1);
- FPF=1;T=T0*.5;render();pcx.drawImage(WLD.cv,0,0,800,450);pcx.drawImage(cv,0,0,800,450);FPF=0;T=T0;render();hasPhoto=true;if(MOB){photoBig=false;pc.style.display='none';pc.className='';flash();toast('📷 ¡Foto! Tocá 🖼 para verla')}else{photoBig=false;pc.style.display='none';pc.className='';flash();toast('¡Sacaste una foto! Presioná "V" para verla',null,4200)}}
+ FPF=1;T=T0*.5*ASPK();render();{const cw=Math.round(H*16/9),sx=(W-cw)/2;pcx.drawImage(WLD.cv,sx,0,cw,H,0,0,800,450);pcx.drawImage(cv,sx,0,cw,H,0,0,800,450)}FPF=0;T=T0;render();hasPhoto=true;if(MOB){photoBig=false;pc.style.display='none';pc.className='';flash();toast('📷 ¡Foto! Tocá 🖼 para verla')}else{photoBig=false;pc.style.display='none';pc.className='';flash();toast('¡Sacaste una foto! Presioná "V" para verla',null,4200)}}
 // ---------- piña, vista nublada y controles ----------
 // ---------- robo: despues de pegarle a alguien (piña o ladrillazo) lo tenes aturdido 5 s: si pasas al lado de el le sacas la bomba, el mapa y la camara.
 // Si no pasas nadie, los conserva. STEAL_R: a que distancia (casilleros) tenes que pasar · STEAL_WIN: ms que dura la oportunidad
@@ -3646,7 +3649,7 @@ function camUpdate(){
  const pe=Math.min(P.e+P.jh+P.zo,WLD.WT/WLD.U-.12); // el ojo nunca pasa el techo
  TPV=!!SET.v3&&!FPF&&(phase==='play'||(phase==='lobby'&&LOBBY3D()));
  if(document.body.classList.contains('tpv')!==TPV)document.body.classList.toggle('tpv',TPV);
- if(!FPF)T=TPV?Math.tan(TP.FOV*Math.PI/360):T0;VSC=TPV?W/(2*T):H;
+ if(!FPF)T=(TPV?Math.tan(TP.FOV*Math.PI/360):T0)*ASPK();VSC=TPV?W/(2*T):H;
  if(!TPV){CX=P.x;CY=P.y;CA=P.a;EYE=CEYE=pe;PSH=0;TP.ca=null;TP.cur=TP.d;TP.al=1;TP.ps=0;return}
  if(TP.ca===null)TP.ca=P.a;
  const E=Math.min(1.5,TP.CH+(pe-.6)*.4); // camara alta: plano picado
