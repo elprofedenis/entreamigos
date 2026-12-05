@@ -21,8 +21,8 @@
 @font-face{font-family:'HitmarkerText';src:url('fuentes/HitmarkerText-Italic.ttf') format('truetype');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'HitmarkerVF';src:url('fuentes/Hitmarker-VF.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:swap}
 @font-face{font-family:'BebasKai';src:url('BebasKai-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
-:root{color-scheme:dark;--bg:#070d08;--fg:#f2ece4;--ac:#a8ff3e;--bad:#ff5a5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif}
+:root{color-scheme:dark;--bg:#070d08;--fg:#f2ece4;--ac:#a8ff3e;--bad:#ff5a5a;box-sizing:border-box}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif}
 body{display:flex;align-items:center;justify-content:center}
 #ex{position:absolute;top:8px;right:10px;z-index:5;width:44px;height:36px;border-radius:10px;border:1px solid #fff4;background:#000a;padding:0;cursor:pointer;display:none}
 #feed{top:156px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;z-index:6}
@@ -235,6 +235,14 @@ body.mob #lp{top:52px;max-height:calc(100% - 200px)}
 #ctlm .msp>button{width:100%;margin-top:14px}
 body.mob #lp{width:200px;font-size:12px;padding:8px;max-height:calc(100% - 160px)}
 body.mob #lp small.help{display:none}
+/* movil: panel de la sala compacto (botones en 2 columnas, lista corta) para que "Iniciar juego" se vea sin desplazar */
+body.mob #lp{top:8px;width:min(230px,46%);padding:6px 8px;max-height:calc(100% - 16px)}
+body.mob #lp h2{font-size:14px;margin:0 0 2px}
+body.mob #lp .code{font-size:20px}
+body.mob #lp ul{margin:4px 0}body.mob #lp li{padding:2px 4px;font-size:12px}
+body.mob #plist{max-height:64px;margin:4px 0}
+body.mob #lp button{display:inline-block;width:calc(50% - 3px);margin-top:4px;padding:6px 4px;font-size:12px;vertical-align:top}
+body.mob #lp button:nth-of-type(even){margin-left:6px}
 
 #wd{position:absolute;inset:0;z-index:8;display:none;gap:2.5%;padding:2.2% 3%;box-sizing:border-box;background:radial-gradient(ellipse at 30% 40%,#2a2233fa,#070d08fd);color:var(--fg);touch-action:manipulation}
 #wd.on{display:flex}
@@ -5193,7 +5201,7 @@ beginTextureLoading();
 
 /* ===== MOVIL: cada ventana (lobby, menus, configuracion, listas) se achica para entrar completa en la pantalla, sin barra de desplazamiento ===== */
 (()=>{try{
- const MINZ=.45,wrapEl=()=>document.getElementById('wrap')||document.body;
+ const MINZ=.4,wrapEl=()=>document.getElementById('wrap')||document.body;
  // [panel, contenedor, modo]: 'c' = centrado dentro del contenedor · 'lp' = flotante arriba a la izquierda
  const defs=[
   ()=>[document.getElementById('card'),document.getElementById('cover'),'c'],
