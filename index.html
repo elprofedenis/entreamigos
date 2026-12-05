@@ -5190,6 +5190,47 @@ function closeCfg(){if(!CFG_ON)return;CFG_ON=false;$('cfg').classList.remove('on
  $('cfgb').onmousedown=e=>e.preventDefault();$('cfgb').onclick=()=>CFG_ON?closeCfg():openCfg()})();
 $('fs').onmousedown=e=>e.preventDefault();$('fs').onclick=toggleFS;{const fsSync=()=>{const on=!!fsEl();$('fs').classList.toggle('min',on);const t=on?'Salir de pantalla completa':'Pantalla completa';$('fs').title=t;$('fs').setAttribute('aria-label',t)};document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);fsSync()}
 beginTextureLoading();
+
+/* ===== MOVIL: cada ventana (lobby, menus, configuracion, listas) se achica para entrar completa en la pantalla, sin barra de desplazamiento ===== */
+(()=>{try{
+ const MINZ=.45,wrapEl=()=>document.getElementById('wrap')||document.body;
+ // [panel, contenedor, modo]: 'c' = centrado dentro del contenedor · 'lp' = flotante arriba a la izquierda
+ const defs=[
+  ()=>[document.getElementById('card'),document.getElementById('cover'),'c'],
+  ()=>{const b=document.getElementById('cfg');return[b&&b.querySelector('.cp'),b,'c']},
+  ()=>{const b=document.getElementById('msel');return[b&&b.querySelector('.msp'),b,'c']},
+  ()=>{const b=document.getElementById('ctlm');return[b&&b.querySelector('.msp'),b,'c']},
+  ()=>[document.getElementById('lp'),document.getElementById('lp'),'lp']
+ ];
+ const clear=(el,box,mode)=>{el.style.transform='';el.style.transformOrigin='';el.style.maxHeight='';el.style.overflow='';if(mode==='c'&&box){box.style.overflow='';box.style.alignItems=''}};
+ let obs=null,pend=0;
+ function fitAll(){pend=0;if(obs)obs.disconnect();
+  try{const mob=document.body.classList.contains('mob');
+   for(const d of defs){const[el,box,mode]=d();if(!el||!box)continue;
+    if(!mob||getComputedStyle(box).display==='none'||getComputedStyle(el).display==='none'){if(el.style.transform||el.style.maxHeight)clear(el,box,mode);continue}
+    clear(el,box,mode);
+    let avail,top=0;
+    if(mode==='lp'){el.style.maxHeight='none';el.style.overflow='visible';top=el.offsetTop;avail=wrapEl().clientHeight-top-8}
+    else{const cs=getComputedStyle(box);avail=box.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)}
+    // medida natural (sin limite de alto) para saber si entra
+    const prevMax=el.style.maxHeight,prevOv=el.style.overflow;el.style.maxHeight='none';el.style.overflow='visible';
+    const nat=Math.max(el.offsetHeight,el.scrollHeight);
+    if(nat<=avail+1){el.style.maxHeight=mode==='lp'?'':'';el.style.overflow='';if(mode==='lp'){el.style.maxHeight='';el.style.overflow=''}continue}
+    const z=Math.max(MINZ,(avail-1)/nat*.97);
+    if(mode==='lp'){el.style.transformOrigin='top left'}
+    else{el.style.transformOrigin='center center';box.style.overflow='hidden';box.style.alignItems='center'}
+    el.style.transform='scale('+z.toFixed(3)+')';
+    if(z<=MINZ+.001){ // ni asi entra: vuelve el desplazamiento como ultimo recurso
+     el.style.maxHeight='';el.style.overflow='';if(mode==='c'){box.style.overflow='';box.style.alignItems=''}}
+   }}catch(e){}
+  watch()}
+ function sched(){if(!pend){pend=1;requestAnimationFrame(fitAll)}}
+ function watch(){if(!obs)obs=new MutationObserver(sched);
+  for(const id of['cover','cfg','msel','ctlm','lp'])try{const n=document.getElementById(id);if(n)obs.observe(n,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style']})}catch(e){}
+  try{obs.observe(document.body,{attributes:true,attributeFilter:['class']})}catch(e){}}
+ addEventListener('resize',sched);addEventListener('orientationchange',()=>setTimeout(sched,200));
+ setInterval(sched,1000);sched();
+}catch(e){console.warn('fitWindows',e)}})();
 </script>
 <style>
 #esc{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box;background:radial-gradient(ellipse at 50% 30%,#14221a 0%,#070d08 70%);color:#f2ece4;font-family:HitmarkerText,Hitmarker,system-ui,-apple-system,sans-serif;text-align:center;overflow:auto;-webkit-user-select:none;user-select:none}
