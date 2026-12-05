@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=overlays-content">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Entre Amigos Zombies"><meta name="theme-color" content="#070d08">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Entre Amigos Zombies">
+<script>/* icono de la pantalla de inicio (iPhone) y de la pestaña: logoentreamigos.png centrado en un cuadrado 1:1 (se agrega espacio transparente arriba y abajo, sin deformar) */
+(function(){var N='logoentreamigos.png',L=document.createElement('link');L.rel='apple-touch-icon';L.href=N;document.head.appendChild(L);var F=document.createElement('link');F.rel='icon';F.type='image/png';F.href=N;document.head.appendChild(F);
+var im=new Image();im.onload=function(){try{var S=512,c=document.createElement('canvas');c.width=c.height=S;var g=c.getContext('2d'),k=Math.min(S/im.naturalWidth,S/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;g.drawImage(im,(S-w)/2,(S-h)/2,w,h);var u=c.toDataURL('image/png');L.href=u;F.href=u}catch(e){}};im.src=N})();</script><meta name="theme-color" content="#070d08">
 <title>Entre Amigos · Zombies</title>
 <style>
 /* Hitmarker: Normal = titulares · Text = cuerpo y UI chica · VF = arte de titulo/logo · Condensed = numeros del cartelito */
@@ -236,13 +239,32 @@ body.mob #lp{top:52px;max-height:calc(100% - 200px)}
 body.mob #lp{width:200px;font-size:12px;padding:8px;max-height:calc(100% - 160px)}
 body.mob #lp small.help{display:none}
 /* movil: panel de la sala compacto (botones en 2 columnas, lista corta) para que "Iniciar juego" se vea sin desplazar */
-body.mob #lp{top:8px;width:min(230px,46%);padding:6px 8px;max-height:calc(100% - 16px)}
+body.mob #lp{top:72px;width:min(230px,46%);padding:6px 8px;max-height:calc(100% - 80px)}
 body.mob #lp h2{font-size:14px;margin:0 0 2px}
 body.mob #lp .code{font-size:20px}
 body.mob #lp ul{margin:4px 0}body.mob #lp li{padding:2px 4px;font-size:12px}
 body.mob #plist{max-height:64px;margin:4px 0}
 body.mob #lp button{display:inline-block;width:calc(50% - 3px);margin-top:4px;padding:6px 4px;font-size:12px;vertical-align:top}
 body.mob #lp button:nth-of-type(even){margin-left:6px}
+body.mob #lp{width:min(190px,34%)}
+body.mob #lp h2{font-size:15px;letter-spacing:.08em;margin:0 0 4px}
+body.mob #lp #plist{max-height:none}
+body.mob #lp li{font:300 15px/1.25 HitmarkerCond,BebasKai,system-ui,sans-serif;letter-spacing:.04em;padding:3px 4px;text-transform:uppercase}
+#lp li.me{color:var(--ac)}
+#lobHdr,#lobBtns{display:none}
+body.mob #lobHdr.on{display:flex;gap:18px;align-items:center;white-space:nowrap;top:15px;left:calc((100% - 150px)/2);transform:translateX(-50%);z-index:3;font:900 min(48px,calc(min(var(--vw,100vw),var(--vh,100vh)*2.4)*.056))/1 HitmarkerCond,BebasKai,system-ui,sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 1px 4px #000,0 0 10px #000}
+body.mob #lobHdr .cd{display:flex;align-items:center;gap:10px;font:300 16px/1 HitmarkerCond,BebasKai,system-ui,sans-serif;letter-spacing:.1em}
+body.mob #lobHdr .cd b{color:var(--ac);font-weight:900;font-size:32px;letter-spacing:.08em}
+body.mob #lobBtns.on{display:flex;flex-direction:column;gap:7px;right:10px;top:62px;width:150px;z-index:3}
+body.mob #lobBtns button{pointer-events:auto;margin:0;padding:9px 6px;font:700 15px/1 HitmarkerCond,BebasKai,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;border:1px solid #fff3;border-radius:8px;background:var(--ac);color:#0a1700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.mob #lobBtns button.sec{background:#26361fee;color:#f2ece4}
+body.mselon #lobHdr,body.mselon #lobBtns{display:none!important}
+/* configuracion en movil: centrada en vertical, con barra de desplazamiento interna bien visible */
+body.mob #cfg{place-items:center;align-items:center}
+body.mob #cfg .cp{max-height:calc(100% - 8px);overflow-y:scroll;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--ac) #ffffff22}
+body.mob #cfg .cp::-webkit-scrollbar{-webkit-appearance:none;width:8px}
+body.mob #cfg .cp::-webkit-scrollbar-track{background:#ffffff22;border-radius:4px}
+body.mob #cfg .cp::-webkit-scrollbar-thumb{background:var(--ac);border-radius:4px;border:1px solid #0a1700}
 
 #wd{position:absolute;inset:0;z-index:8;display:none;gap:2.5%;padding:2.2% 3%;box-sizing:border-box;background:radial-gradient(ellipse at 30% 40%,#2a2233fa,#070d08fd);color:var(--fg);touch-action:manipulation}
 #wd.on{display:flex}
@@ -4632,10 +4654,10 @@ function startGame(nb,live,elim,tm,sd,gc){npEnd();for(const k in LEFT)delete LEF
 function endGame(name,sc){if(phase!=='play')return;sabReset();phase='over';buf='';NI.blur();drawInput();$('dead').style.display='none';try{document.exitPointerLock()}catch{}OVER={rows:sc||scoreRows(),win:name,z:GMODE==='escondidas'?{gm:'escondidas'}:null};WINS[name]=(WINS[name]||0)+1;renderCard(name)}
 function win(){}
 function exitToLobby(){if(phase!=='play')return;try{document.exitPointerLock()}catch{}{const two=GMODE==='escondidas'&&[...others.values()].filter(e=>e.name&&e.pl!==false).length===1;if(!confirm(two?'⚠ Son solo 2 jugadores en Escondidas: si salís, gana la otra persona y se termina el juego (si volvés con el mismo nombre y personaje mientras está en pausa, seguís). ¿Salir igual?':'¿Salir de la partida y volver a la sala?'))return}if(phase!=='play')return;clearInterval(deadIv);dropCam();dropBrick();dropMap();botsOn=false;bots=[];buf='';NI.blur();$('dead').style.display='none';P.alive=true;P.blur=0;enterLobby()}
-$('ex').onmousedown=e=>e.preventDefault();$('ex').onclick=exitToLobby;
+$('ex').onmousedown=e=>e.preventDefault();$('ex').onclick=()=>{if(phase==='lobby')leaveToMenu();else exitToLobby()};
 function feed(t,c){const f=$('feed'),d=document.createElement('div');d.className='fm';d.textContent=t;if(c)d.style.color=c;f.appendChild(d);while(f.children.length>4)f.firstChild.remove();setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),500)},4500)}
 function scoreRows(){const S=GMODE==='slots';return[{n:P.name||'Vos',k:S?(P.coins|0):(P.kills|0),e:P.kills|0,me:1},...[...others.values()].filter(e=>e.name).map(e=>({n:e.name,k:S?(e.coins|0):(e.kills|0),e:e.kills|0}))].sort((a,b)=>b.k-a.k)}
-function drawTop(){zHp();$('ex').style.display=phase==='play'?'block':'none';document.body.classList.toggle('noex',phase!=='play');$('input').style.display=phase==='play'&&!P.spec&&GMODE!=='escondidas'?'':'none';setHtml('keys',phase==='play'&&!MOB&&GMODE!=='escondidas'?(showKeys?KEYS_O+KEYS:KEYS_C):'');tcSync();const arr=[{n:P.name||'Vos',k:P.kills,me:1},...[...others.values()].filter(e=>e.name).map(e=>({n:e.name,k:e.kills|0}))].sort((a,b)=>b.k-a.k).slice(0,6);
+function drawTop(){zHp();{const exOn=phase==='play'||(MOB&&phase==='lobby'&&LOBBY3D());$('ex').style.display=exOn?'block':'none';$('ex').title=phase==='lobby'?'Salir al menú principal':'Salir de la partida (volver a la sala)'}document.body.classList.toggle('noex',phase!=='play');$('input').style.display=phase==='play'&&!P.spec&&GMODE!=='escondidas'?'':'none';setHtml('keys',phase==='play'&&!MOB&&GMODE!=='escondidas'?(showKeys?KEYS_O+KEYS:KEYS_C):'');tcSync();const arr=[{n:P.name||'Vos',k:P.kills,me:1},...[...others.values()].filter(e=>e.name).map(e=>({n:e.name,k:e.kills|0}))].sort((a,b)=>b.k-a.k).slice(0,6);
  {const left=Math.max(0,Z.endAt-Date.now());setHtml('score',phase==='play'&&GMODE!=='zombies'?gmScore(left):phase==='play'?`<div class="tm${left<30000?' low':''}">${left===Infinity?'∞':zfmt(left)}</div><div class="sr"><div class="sb me"><b>${P.kills|0}</b><span>Tus zombies</span></div><div class="sb tot"><b>${Z.total|0}<small>/${Z.goal||ZGOAL}</small></b><span>Equipo</span></div></div>`:'')}
  setTxt('goal','');setTxt('stats',phase==='play'?[performance.now()<P.blur?'Nublado '+Math.ceil((P.blur-performance.now())/1000)+'s':'',P.hold?'Clic: tirar':'',performance.now()<P.inv?'Invisible '+Math.ceil((P.inv-performance.now())/1000)+'s':''].filter(Boolean).join(' · '):'')}
 function zHp(){const el=$('hp'),on=phase==='play'&&P.alive,d=on?'block':'none';if(el.style.display!==d)el.style.display=d;if(!on)return;
@@ -4644,13 +4666,13 @@ function setHtml(id,s){const el=$(id);if(el._h!==s){el._h=s;el.innerHTML=s}}
 function setTxt(id,s){const el=$(id);if(el._t!==s){el._t=s;el.textContent=s}}
 function drawLobby(){if(phase!=='lobby')return;const ul=$('plist');if(!ul)return;
  const l3=LOBBY3D(),host=!room||room.isHost,hid=room&&SRVCODE?PFX+SRVCODE:null,
-  rows=[{n:P.name+' (vos)',h:host&&!!room},...[...lobby.entries()].map(([id,p])=>({n:p.name+(p.playing?' · jugando':''),h:id===hid}))];
- ul.innerHTML=rows.map(r=>'<li>'+(r.h?'👑 ':'👤 ')+esc(r.n)+'</li>').join('');
+  rows=[{n:P.name,me:1,h:host&&!!room},...[...lobby.entries()].map(([id,p])=>({n:p.name+(p.playing?' · jugando':''),h:id===hid}))];
+ ul.innerHTML=rows.map(r=>'<li'+(r.me?' class="me"':'')+'>'+(r.h?'👑 ':'👤 ')+esc(r.n)+'</li>').join('');
  const live=[...lobby.values()].some(p=>p.playing),bt=$('bt');if(l3&&live&&performance.now()<joinLiveUntil){joinLiveUntil=0;setTimeout(doStart,0);return}
  if(bt){const mb=maxBots();bt.max=mb;if(+bt.value>mb){bt.value=mb;useBots=mb}const bm=$('bmax');if(bm)bm.textContent='Máximo '+mb+' zombies'}
  const st=$('st');
  if(l3){const hn=(lobby.get(hid)||{}).name||'el anfitrión';
-  st.style.display=(host||live)?'':'none';st.textContent=live?'Unirse a la partida':'▶ Comenzar partida';
+  st.style.display=(host||live)?'':'none';st.textContent=MOB?(live?'UNIRSE':'COMENZAR'):live?'Unirse a la partida':'▶ Comenzar partida';
   const w=$('lwait');if(w){w.style.display=(!host&&!live)?'block':'none';w.textContent='⏳ Esperando a que '+hn+' inicie la partida… · '+((g=>g[1]+' '+g[2])(GMODES.find(g=>g[0]===(lobby.get(hid)||{}).gm)||GMODES[0]))}
   const lb=$('lbots');if(lb)lb.style.display=(host&&!live)?'block':'none'}
  else st.textContent=live?'Unirse a la partida':'Comenzar'}
@@ -4675,9 +4697,18 @@ const ELIM='<label class="elim" title="Al matar a cada zombie, no vuelve a apare
 const TOPTS=[[60000,'1 minuto'],[120000,'2 minutos'],[300000,'5 minutos'],[480000,'8 minutos'],[600000,'10 minutos'],[0,'Sin tiempo']];
 function bindElim(){const tv=$('tv'),tl=$('tl'),tr=$('tr');if(tv){const h=!room||room.isHost,show=()=>{const o=TOPTS.find(q=>q[0]===ZTSEL)||TOPTS[2];tv.textContent=o[1]},step=d=>{if(!h)return;let k=TOPTS.findIndex(q=>q[0]===ZTSEL);if(k<0)k=2;ZTSEL=TOPTS[(k+d+TOPTS.length)%TOPTS.length][0];show()};show();tl.disabled=tr.disabled=!h;tv.parentNode.style.opacity=h?'1':'.55';tv.parentNode.style.cursor=h?'default':'not-allowed';tl.onclick=()=>step(-1);tr.onclick=()=>step(1)}
  const c=$('elim');if(!c)return;const host=!room||room.isHost;c.checked=ELIMON;c.disabled=!host;c.parentNode.style.opacity=host?'1':'.55';c.parentNode.style.cursor=host?'pointer':'not-allowed';c.onchange=()=>{ELIMON=c.checked}}
-function renderLobbyPanel(){const p=$('lp');
- p.innerHTML='<h2>Sala de espera</h2><div>Código <span class="code">'+SRVCODE+'</span></div><ul id="plist"></ul>'
- +'<button id="wdb" class="sec">👕 Vestuario y espejo</button><button id="st"></button><button id="ctb" class="sec">🎮 Controles</button><button id="lv" class="sec">Salir</button>';
+function renderLobbyPanel(){const p=$('lp'),w=$('wrap');
+ if(MOB){ // movil: ventana izquierda solo PARTICIPANTES · botones a la derecha · SALA DE ESPERA + codigo arriba al centro
+  p.innerHTML='<h2>PARTICIPANTES</h2><ul id="plist"></ul>';
+  let hd=$('lobHdr'),bb=$('lobBtns');
+  if(!hd){hd=document.createElement('div');hd.id='lobHdr';hd.className='hud';w.appendChild(hd)}
+  if(!bb){bb=document.createElement('div');bb.id='lobBtns';bb.className='hud';w.appendChild(bb)}
+  hd.innerHTML='<span>SALA DE ESPERA</span><span class="cd">CÓDIGO <b>'+SRVCODE+'</b></span>';
+  bb.innerHTML='<button id="wdb" class="sec">VESTUARIO</button><button id="ctb" class="sec">CONTROLES</button><button id="st"></button><button id="lv" class="sec">SALIR</button>';
+ }else{
+  const a=$('lobHdr'),b=$('lobBtns');if(a)a.remove();if(b)b.remove();
+  p.innerHTML='<h2>Sala de espera</h2><div>Código <span class="code">'+SRVCODE+'</span></div><ul id="plist"></ul>'
+  +'<button id="wdb" class="sec">👕 Vestuario y espejo</button><button id="st"></button><button id="ctb" class="sec">🎮 Controles</button><button id="lv" class="sec">Salir</button>'}
  $('wdb').onclick=openWardrobe;$('st').onclick=lobbyStart;$('ctb').onclick=openCtl;$('lv').onclick=leaveToMenu;drawLobby()}
 // ---------- LIMBO DE CARGA: desde que el anfitrion toca Comenzar hasta que todos los jugadores entraron y sus personajes estan cargados ----------
 // LD_MAX: tope (ms) para no quedar colgado si alguien se desconecta · LD_HOLD: ms extra tras estar todos, para que se armen los modelos 3D
@@ -5208,7 +5239,6 @@ beginTextureLoading();
  // [panel, contenedor, modo]: 'c' = centrado dentro del contenedor · 'lp' = flotante arriba a la izquierda
  const defs=[
   ()=>[document.getElementById('card'),document.getElementById('cover'),'c'],
-  ()=>{const b=document.getElementById('cfg');return[b&&b.querySelector('.cp'),b,'c']},
   ()=>{const b=document.getElementById('msel');return[b&&b.querySelector('.msp'),b,'c']},
   ()=>{const b=document.getElementById('ctlm');return[b&&b.querySelector('.msp'),b,'c']},
   ()=>[document.getElementById('lp'),document.getElementById('lp'),'lp']
@@ -5217,6 +5247,7 @@ beginTextureLoading();
  let obs=null,pend=0;
  function fitAll(){pend=0;if(obs)obs.disconnect();
   try{const mob=document.body.classList.contains('mob');
+   {const lpv=document.getElementById('lp'),on=mob&&!!lpv&&lpv.style.display!=='none'&&lpv.style.display!==''&&!!document.getElementById('lobBtns');for(const id of['lobHdr','lobBtns']){const n=document.getElementById(id);if(n)n.classList.toggle('on',on)}}
    for(const d of defs){const[el,box,mode]=d();if(!el||!box)continue;
     if(!mob||getComputedStyle(box).display==='none'||getComputedStyle(el).display==='none'){if(el.style.transform||el.style.maxHeight)clear(el,box,mode);continue}
     clear(el,box,mode);
@@ -5237,7 +5268,7 @@ beginTextureLoading();
   watch()}
  function sched(){if(!pend){pend=1;requestAnimationFrame(fitAll)}}
  function watch(){if(!obs)obs=new MutationObserver(sched);
-  for(const id of['cover','cfg','msel','ctlm','lp'])try{const n=document.getElementById(id);if(n)obs.observe(n,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style']})}catch(e){}
+  for(const id of['cover','cfg','msel','ctlm','lp','lobBtns'])try{const n=document.getElementById(id);if(n)obs.observe(n,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style']})}catch(e){}
   try{obs.observe(document.body,{attributes:true,attributeFilter:['class']})}catch(e){}}
  addEventListener('resize',sched);addEventListener('orientationchange',()=>setTimeout(sched,200));
  setInterval(sched,1000);sched();
