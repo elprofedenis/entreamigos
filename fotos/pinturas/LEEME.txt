@@ -1,0 +1,10 @@
+COLECCION DE PINTURAS DEL MUSEO
+
+Total de imagenes: 77
+Formato: WebP
+Calidad: 75
+Horizontal: 512x384
+Vertical: 384x512
+
+Las imagenes estan organizadas por sala.
+Consultar CATALOGO_MUSEO.json para conocer el titulo, artista, tipo y año de cada pintura.
